@@ -1,6 +1,7 @@
 {
   "name": "vfx-firmware-effects-extractor",
   "private": true,
+  "license": "GPL-3.0-or-later",
   "type": "module",
   "scripts": { "test": "node --test", "serve": "python3 -m http.server 8000" }
 }

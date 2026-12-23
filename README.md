@@ -46,3 +46,7 @@ The pedal illustrations in `assets/` are generic, AI-generated drawings, not pro
 
 Unofficial tool, not affiliated with Valeton. The firmware and the extracted effects belong to Valeton: do not add them
 to this repository.
+
+## License
+
+[GPL-3.0-or-later](LICENSE). It covers the code of this tool only, not the firmware or the effects you extract with it.
