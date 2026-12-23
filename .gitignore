@@ -1,0 +1,6 @@
+# the firmware and what comes out of it stay out of the repository
+*.bin
+*.zip
+*.vfx
+*.wav
+node_modules/

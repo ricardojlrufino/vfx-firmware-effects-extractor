@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:">
+<title>VFX Firmware Effects Extractor</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <span class="brand"><i></i>VFX Extractor</span>
+  <span class="badge">Runs entirely in your browser</span>
+</header>
+
+<main>
+  <section id="choose">
+    <h1>Which pedal do you have?</h1>
+    <p class="lead">Extract the factory effects from your pedal's firmware as <code>.vfx</code> files.</p>
+    <div class="cards">
+      <a class="card" href="#gp150">
+        <img src="assets/gp150.webp" width="800" height="560" alt="Illustration of a pedal with two footswitches and an expression pedal">
+        <span class="name">GP-150</span>
+        <span class="hint">2 footswitches · built-in expression pedal</span>
+      </a>
+      <a class="card" href="#gp180">
+        <img src="assets/gp180.webp" width="800" height="560" alt="Illustration of a pedal with three footswitches">
+        <span class="name">GP-180</span>
+        <span class="hint">3 footswitches</span>
+      </a>
+    </div>
+  </section>
+
+  <section id="work" hidden>
+    <a class="back" href="#">← Change pedal</a>
+    <div class="selected">
+      <img id="thumb" alt="" width="800" height="560">
+      <div>
+        <h1 id="title"></h1>
+        <p class="lead">Firmware <strong>V1.1.1</strong></p>
+      </div>
+    </div>
+
+    <label id="drop" class="drop">
+      <input type="file" id="file" accept=".bin">
+      <strong>Drop the firmware file here</strong>
+      <span>or click to browse — <code id="expected"></code></span>
+    </label>
+
+    <div id="busy" class="panel" role="status" hidden><span class="spinner"></span><span id="busy-text"></span></div>
+
+    <div id="error" class="panel error" role="alert" hidden>
+      <p id="error-text"></p>
+      <button type="button" id="switch" hidden></button>
+    </div>
+
+    <div id="result" class="panel" hidden>
+      <div class="totals">
+        <p><b id="n-effects"></b> effects</p>
+        <p><b id="n-cabs"></b> cabinet IRs</p>
+        <p><b id="n-size"></b> zip</p>
+      </div>
+      <ul id="blocks"></ul>
+      <a id="link" class="button">Download .zip</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Your firmware never leaves this computer. Unofficial tool, not affiliated with Valeton; the effects belong to their owner.
+</footer>
+<script type="module" src="src/page.js"></script>
+</body>
+</html>
